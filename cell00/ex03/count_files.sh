@@ -1,3 +1,2 @@
-$>./count_files.sh | cat -e
-42$
-$>
+#!/bin/sh
+find . \( -type f -o -type d \) | wc -l | tr -d ' '
