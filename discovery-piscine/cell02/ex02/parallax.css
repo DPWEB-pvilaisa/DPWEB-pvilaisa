@@ -38,6 +38,7 @@ html, body {
 
 /* บล็อกสีดำตรงกลาง */
 .black-block {
+    background-color: black;
     color: white;
     height: 400px;
     display: flex;
