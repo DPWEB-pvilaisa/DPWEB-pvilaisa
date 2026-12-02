@@ -1,0 +1,96 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background-color: white;
+    width: 300px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    overflow: hidden;
+}
+
+.header {
+    margin: 20px 0;
+    font-size: 22px;
+    color: #222;
+}
+
+/* ตารางแบบมองไม่เห็น (Invisible table) */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+
+.info-table td {
+    border: none;
+    padding: 6px 0;
+}
+
+/* ลบ padding แถวรูปภาพและปุ่มด้านล่างเพื่อให้ชิดขอบการ์ด */
+.info-table tr:first-child td,
+.info-table tr:last-child td {
+    padding: 0;
+}
+
+.profile-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.login {
+    font-size: 24px;
+    font-weight: bold;
+    color: #111;
+    padding-top: 15px !important;
+}
+
+.description {
+    color: #777;
+    font-size: 15px;
+}
+
+.campus {
+    color: #333;
+    font-size: 14px;
+}
+
+.socials {
+    padding: 12px 0 !important;
+}
+
+.socials a {
+    text-decoration: none;
+    margin: 0 6px;
+}
+
+.socials img {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+.contact-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: black;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    display: block;
+}
+
+.contact-btn:hover {
+    background-color: #333;
+}
