@@ -29,7 +29,6 @@ html, body {
 
 /* กล่องข้อความบนรูปภาพ */
 .caption {
-    background-color: rgba(0, 0, 0, 0.6);
     color: white;
     padding: 18px 28px;
     font-size: 12px;
@@ -39,7 +38,6 @@ html, body {
 
 /* บล็อกสีดำตรงกลาง */
 .black-block {
-    background-color: black;
     color: white;
     height: 400px;
     display: flex;
