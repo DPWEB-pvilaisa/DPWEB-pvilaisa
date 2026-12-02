@@ -2,10 +2,18 @@ body {
     margin: 0;
     height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: #f4f6f9;
     font-family: Arial, sans-serif;
+}
+
+.title {
+    font-size: 48px;
+    margin-bottom: 24px;
+    color: #222;
+    text-align: center;
 }
 
 .calculator {
