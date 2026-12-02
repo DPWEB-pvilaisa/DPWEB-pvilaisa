@@ -1,0 +1,50 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* ตั้งค่าเอฟเฟกต์ Parallax และจัดข้อความให้อยู่กึ่งกลาง */
+.parallax {
+    height: 100vh;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ใส่ลิงก์รูปภาพที่ 1 ตรงนี้ */
+.bg1 {
+    background-image: url('ใส่ลิงก์รูปภาพที่_1_ตรงนี้');
+}
+
+/* ใส่ลิงก์รูปภาพที่ 2 ตรงนี้ */
+.bg2 {
+    background-image: url('ใส่ลิงก์รูปภาพที่_2_ตรงนี้');
+}
+
+/* กล่องข้อความบนรูปภาพ */
+.caption {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 18px 28px;
+    font-size: 24px;
+    letter-spacing: 2px;
+    border-radius: 4px;
+}
+
+/* บล็อกสีดำตรงกลาง */
+.black-block {
+    background-color: black;
+    color: white;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    text-align: center;
+}
