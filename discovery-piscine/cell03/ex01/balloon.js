@@ -1,5 +1,5 @@
 const balloon = document.getElementById("balloon");
-const colors = ["red", "green", "blue"];
+const colors = ["red", "green", "blue", "black"];
 let colorIndex = 0;
 let size = 200;
 
@@ -29,7 +29,7 @@ balloon.addEventListener("mouseleave", function () {
             size = 200;
         }
     }
-    // เปลี่ยนสีย้อนกลับ: red -> blue -> green -> red
+    // เปลี่ยนสีย้อนกลับ
     colorIndex = (colorIndex - 1 + colors.length) % colors.length;
     updateBalloon();
 });
