@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Wish Card | การ์ดอวยพรคริสต์มาส</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="เมนูหลัก">
+      <a class="logo" href="#home">🎄 Wish Card</a>
+      <ul class="nav-links">
+        <li><a href="#home">หน้าแรก</a></li>
+        <li><a href="#how-it-works">วิธีใช้งาน</a></li>
+        <li><a href="#write">เขียนการ์ด</a></li>
+        <li><a href="#gallery">แกลเลอรี่</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>Christmas Wish Card</h1>
+      <p>เขียนคำอวยพรคริสต์มาสถึงคนที่คุณรัก แล้วส่งเป็นจดหมายที่เปิดแล้วเจอการ์ดน่ารักๆ</p>
+      <img src="images/hero.svg" alt="ซองจดหมายสีแดงและต้นคริสต์มาส" width="400" height="300">
+      <p><a class="btn" href="#write">เริ่มเขียนการ์ด</a></p>
+    </section>
+
+    <section id="how-it-works">
+      <h2>วิธีใช้งาน</h2>
+      <ol class="steps">
+        <li><h3>✍️ เขียนคำอวยพร</h3><p>กรอกชื่อผู้ส่ง ชื่อผู้รับ และข้อความที่อยากบอก</p></li>
+        <li><h3>💌 รับจดหมาย</h3><p>กดส่ง แล้วซองจดหมายจะปรากฏขึ้นบนหน้าจอ</p></li>
+        <li><h3>🎁 เปิดการ์ด</h3><p>คลิกที่ซองเพื่อเปิด แล้วอ่านการ์ดพร้อมคำอวยพรของคุณ</p></li>
+      </ol>
+    </section>
+
+    <section id="write">
+      <h2>เขียนคำอวยพรของคุณ</h2>
+
+      <form id="wish-form" novalidate>
+        <div class="field">
+          <label for="sender">ชื่อผู้ส่ง</label>
+          <input type="text" id="sender" maxlength="40" placeholder="เช่น เคเจ">
+          <small class="error" id="err-sender"></small>
+        </div>
+        <div class="field">
+          <label for="receiver">ชื่อผู้รับ</label>
+          <input type="text" id="receiver" maxlength="40" placeholder="เช่น แม่">
+          <small class="error" id="err-receiver"></small>
+        </div>
+        <div class="field">
+          <label for="message">คำอวยพร</label>
+          <textarea id="message" rows="5" maxlength="300" placeholder="สุขสันต์วันคริสต์มาสนะ ขอให้มีความสุขมากๆ..."></textarea>
+          <small id="char-count">0 / 300</small>
+          <small class="error" id="err-message"></small>
+        </div>
+        <fieldset class="field themes">
+          <legend>เลือกธีมการ์ด</legend>
+          <label><input type="radio" name="theme" value="classic" checked> คลาสสิก</label>
+          <label><input type="radio" name="theme" value="snow"> หิมะ</label>
+          <label><input type="radio" name="theme" value="gold"> ต้นคริสต์มาส</label>
+        </fieldset>
+        <button type="submit" class="btn">ส่งการ์ด 💌</button>
+      </form>
+
+      <div id="result" class="hidden" aria-live="polite">
+        <div id="envelope-stage">
+          <button type="button" id="envelope" class="envelope" aria-label="คลิกเพื่อเปิดจดหมาย">
+            <span class="flap"></span>
+            <span class="env-front"></span>
+            <span class="seal">💌</span>
+          </button>
+          <p class="hint">คลิกเพื่อเปิดจดหมาย 💌</p>
+        </div>
+
+        <div id="card-area" class="hidden">
+          <article id="card" class="card theme-classic">
+            <img id="card-art" class="card-art" src="images/deco-classic.svg" alt="" width="200" height="140">
+            <p class="card-to">ถึง <span id="card-to"></span></p>
+            <p id="card-message"></p>
+            <p class="card-from">จาก <span id="card-from"></span></p>
+            <p class="card-deco" aria-hidden="true">🎄 ✨ 🎁</p>
+          </article>
+          <div class="actions">
+            <button type="button" id="copy-link" class="btn">🔗 คัดลอกลิงก์การ์ด</button>
+            <button type="button" id="reset" class="btn btn-green">✍️ เขียนการ์ดใบใหม่</button>
+          </div>
+          <p id="copy-status" class="hint" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>แกลเลอรี่ธีมการ์ด</h2>
+      <p>คลิกที่ธีมที่ชอบเพื่อเลือกใช้กับการ์ดของคุณ</p>
+      <div class="gallery-grid">
+        <button type="button" class="theme-pick" data-theme="classic">
+          <img src="images/theme-classic.svg" alt="การ์ดธีมคลาสสิก สีแดงและเขียว" width="300" height="200">
+          <span>คลาสสิก แดง-เขียว</span>
+        </button>
+        <button type="button" class="theme-pick" data-theme="snow">
+          <img src="images/theme-snow.svg" alt="การ์ดธีมหิมะ สีฟ้าอ่อน" width="300" height="200">
+          <span>หิมะสีฟ้า</span>
+        </button>
+        <button type="button" class="theme-pick" data-theme="gold">
+          <img src="images/theme-gold.svg" alt="การ์ดธีมต้นคริสต์มาส" width="300" height="200">
+          <span>เขียวเข้มประดับทอง</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with ❤️ for Christmas · 42 Bangkok Discovery Piscine Rush</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
